@@ -1,0 +1,12 @@
+{
+  "name": "gh-recap",
+  "interface": { "displayName": "gh recap" },
+  "plugins": [
+    {
+      "name": "gh-recap",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

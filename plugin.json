@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gh-recap",
+  "version": "1.1.2",
+  "description": "Your GitHub year in review as a card, built locally with the GitHub CLI.",
+  "author": { "name": "Emirkan Acar", "url": "https://github.com/emirkanacar" },
+  "homepage": "https://github.com/emirkanacar/gh-recap",
+  "repository": "https://github.com/emirkanacar/gh-recap",
+  "license": "MIT",
+  "keywords": ["github", "recap", "year-in-review", "stats", "wrapped"],
+  "extensions": {
+    "com.openai": {
+      "interface": { "displayName": "gh recap" }
+    }
+  }
+}

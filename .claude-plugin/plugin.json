@@ -1,0 +1,10 @@
+{
+  "name": "gh-recap",
+  "version": "1.1.2",
+  "description": "Your GitHub year as a shareable card, built on your machine with the GitHub CLI.",
+  "author": { "name": "Emirkan Acar" },
+  "homepage": "https://github.com/emirkanacar/gh-recap",
+  "repository": "https://github.com/emirkanacar/gh-recap",
+  "license": "MIT",
+  "keywords": ["github", "year-in-review", "stats", "gh"]
+}

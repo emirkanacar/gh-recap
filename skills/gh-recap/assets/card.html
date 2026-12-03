@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src data:; script-src 'unsafe-inline'">
+<title>gh recap</title>
+<style>
+/*FONTS*/
+</style>
+<script>
+/*HTML_TO_IMAGE*/
+</script>
+<style>
+:root{--page:#e9e5dc;--ink:#161513;--acc:#ff5a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px 32px;
+  background-image:radial-gradient(#0000001a 1px,transparent 1px);background-size:14px 14px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+[hidden]{display:none!important}
+a{color:inherit}
+
+/* page chrome */
+.bar{width:min(100%,420px);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.bar h1{font-size:22px;font-weight:700;letter-spacing:-.03em;cursor:pointer}
+.bar h1 span{color:var(--acc)}
+.bar small{font:11px "JetBrains Mono",monospace;opacity:.6}
+.right{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden}
+.lang button{background:transparent;border:0;padding:4px 8px;font:700 11px "JetBrains Mono",monospace;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:var(--page)}
+
+.foot{width:min(100%,420px);margin-top:26px;font:11px/1.6 "JetBrains Mono",monospace;opacity:.55;text-align:center}
+.foot nav{display:flex;justify-content:center;gap:14px;margin-bottom:4px}
+
+/* card view */
+.tabs{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.tabs button{background:transparent;border:0;border-right:1.5px solid var(--ink);padding:9px 0 8px;font:600 12px "Space Grotesk",sans-serif;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button:last-child{border-right:0}
+.tabs button i{font:400 10px "JetBrains Mono",monospace;font-style:normal;opacity:.5}
+.tabs button.on{background:var(--ink);color:var(--page)}
+.stage{position:relative;width:380px;height:680px;touch-action:pan-y}
+.card{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #0002,0 24px 50px -20px #0006;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px) rotate(-.6deg)}}
+.ctrl{width:min(100%,420px);display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px}
+.sw{display:flex;gap:8px}
+.sw button{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--ink);cursor:pointer;transition:transform .15s}
+.sw button.on{transform:translateY(-4px);box-shadow:0 4px 0 var(--ink)}
+.tog{font:12px "JetBrains Mono",monospace;display:flex;gap:6px;align-items:center;cursor:pointer}
+.tog input{accent-color:var(--ink)}
+.act{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act button{height:54px;border-radius:10px;font:700 16px "Space Grotesk",sans-serif;cursor:pointer;border:1.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:.1s}
+.act button:active{transform:translateY(4px);box-shadow:none}
+.act .p{background:var(--acc);color:var(--ink)}.act .s{background:transparent;color:var(--ink)}
+.links{width:min(100%,420px);display:flex;justify-content:space-between;margin-top:16px}
+.links button{background:none;border:0;font:12px "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;opacity:.7;border-bottom:1px solid currentColor;padding:0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:var(--page);padding:10px 18px;border-radius:8px;font:12px "JetBrains Mono",monospace;transition:.3s;opacity:0;z-index:9}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* 01 TERMINAL */
+.term{background:#121212;color:#d7d3c8;font:12px/1.55 "JetBrains Mono",Menlo,monospace}
+.term .tb{height:34px;background:#1d1d1d;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2a2a2a}
+.term .tb i{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+.term .tb span{margin-left:auto;margin-right:auto;opacity:.5;font-size:11px;transform:translateX(-20px)}
+.term .bd{padding:14px 16px}
+.term .pr{color:var(--acc)} .term .dim{opacity:.45} .term .hl{color:#fff;font-weight:700}
+.term .who{display:flex;gap:12px;align-items:center;margin:8px 0 10px}
+.term .who img{width:54px;height:54px;border-radius:6px;filter:grayscale(1) contrast(1.1)}
+.term .big{font-size:40px;line-height:1;color:#fff;font-weight:700;letter-spacing:-.04em}
+.term pre{font:inherit;white-space:pre}
+.term .cur{display:inline-block;width:8px;height:14px;background:var(--acc);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+
+/* 02 GAZETTE */
+.gz{background:#f4efe3;color:#1a1916;padding:18px 20px}
+.gz .mast{text-align:center;border-bottom:3px double #1a1916;padding-bottom:6px}
+.gz .mast h2{white-space:nowrap;font:400 38px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.gz .meta{display:flex;justify-content:space-between;font:9.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 0;border-bottom:1px solid #1a1916}
+.gz .head{font:400 31px/1 "Instrument Serif",Georgia,serif;margin:14px 0 8px;letter-spacing:-.015em}
+.gz .head em{color:var(--acc);font-style:italic}
+.gz .dek{font:12.5px/1.4 "Space Grotesk",system-ui;opacity:.8;margin-bottom:10px}
+.gz .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;border-top:1px solid #1a1916;padding-top:10px}
+.gz .ph img{width:100%;height:112px;object-fit:cover;filter:grayscale(1) contrast(1.15);display:block}
+.gz .ph small{font:italic 11px/1.2 "Instrument Serif",Georgia,serif;display:block;margin-top:3px}
+.gz p{font:11.5px/1.35 "Instrument Serif",Georgia,serif;text-align:justify;hyphens:auto}
+:lang(tr) .gz p{text-align:left}
+.gz p::first-letter{font-size:34px;float:left;line-height:.8;padding:3px 4px 0 0}
+.gz .box{border:1.5px solid #1a1916;padding:8px 10px;margin-top:12px}
+.gz .box h4{font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;margin-bottom:4px}
+.gz .row{display:flex;justify-content:space-between;font:12.5px "Space Grotesk",system-ui;padding:2px 0;border-bottom:1px dotted #1a191666}
+.gz .row:last-child{border:0}.gz .row b{font-weight:700}
+/* 03 NEW YEAR */
+.ny{background:radial-gradient(120% 80% at 50% 0%,#18344d 0%,#0c1726 60%,#08101c 100%);color:#f3eee2;padding:22px 22px 18px;text-align:center}
+.ny .fl{position:absolute;color:#fff;pointer-events:none;line-height:1}
+.ny .top{font:10px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.ny h2{white-space:nowrap;font:400 60px/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:8px 0 6px}
+.ny h2 em{color:var(--acc)}
+.ny .who{display:flex;gap:8px;justify-content:center;align-items:center;font:11px "JetBrains Mono",monospace;opacity:.85}
+.ny .who img{width:26px;height:26px;border-radius:50%;border:1.5px solid #f3eee266}
+.ny .tree{display:block;margin:16px auto 0;width:226px;height:auto;overflow:visible}
+.ny .gifts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.ny .gift{border:1.5px dashed #f3eee244;border-radius:10px;padding:11px 6px 9px}
+.ny .gift b{display:block;font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.ny .gift span{font:9.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.ny .ft{position:absolute;bottom:13px;left:0;right:0;font:9.5px "JetBrains Mono",monospace;opacity:.45;letter-spacing:.1em}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="bar"><h1>gh recap<span>.</span></h1><div class="right"><small id="asof"></small><div class="lang" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div></div>
+<div id="view" style="display:contents">
+  <div class="tabs" id="tabs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="ctrl"><div class="sw" id="sw"></div></div>
+  <div class="act"><button class="p" id="share"></button><button class="s" id="save"></button></div>
+</div>
+<footer class="foot" id="foot"></footer>
+<div class="toast" id="toast"></div>
+<script id="stats" type="application/json">/*STATS*/</script>
+<script>
+// A code can come from anyone's link, so every value is treated as untrusted:
+// strings are HTML-escaped, numbers coerced, colors and avatar host validated.
+const esc = v => String(v ?? "").slice(0,80).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0;
+const nums = (a, n) => Array.from({length:n}, (_, i) => num((a||[])[i]));
+function clean(r){
+  if(!r || r.v !== 1) throw new Error("version");
+  const avatar = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(r.avatar||"") ? r.avatar : "";
+  // codes from v0.1.0 may carry private repo names: drop them
+  if(Array.isArray(r.top_repos)) r.top_repos.forEach(t => { if(t && t.private){ t.name = ""; t.owner = ""; } });
+  const s = { v:1, avatar, pub: r.pub === true };
+  for(const k of ["year","total","commits","private_commits","private_pct","prs","issues","reviews","repos","private_repos","best_streak","cur_streak","best_month","best_weekday","active_days","peak_hour","night_pct","adds","dels","stars"]) s[k] = num(r[k]);
+  s.best_month = Math.min(11, s.best_month); s.best_weekday = Math.min(6, s.best_weekday); s.peak_hour = Math.min(23, s.peak_hour);
+  s.private_pct = Math.min(100, s.private_pct); s.night_pct = Math.min(100, s.night_pct);
+  s.login = esc(r.login).replace(/[^\w-]/g,"") || "you"; s.name = esc(r.name) || s.login;
+  s.asof = /^\d{4}-\d\d-\d\d$/.test(r.asof||"") ? r.asof : new Date().toISOString().slice(0,10);
+  s.best_day = { date: esc(r.best_day?.date), n: num(r.best_day?.n) };
+  s.hours = nums(r.hours, 24); s.months = nums(r.months, 12);
+  s.cal = (Array.isArray(r.cal) ? r.cal.slice(-54) : []).map(w => (Array.isArray(w) ? w.slice(0,7) : []).map(num));
+  s.langs = (Array.isArray(r.langs) ? r.langs.slice(0,5) : []).map(l => ({ name: esc(l.name), pct: Math.min(100,num(l.pct)), color: /^#[0-9a-f]{3,8}$/i.test(l.color||"") ? l.color : "#888" }));
+  s.top_repos = (Array.isArray(r.top_repos) ? r.top_repos.slice(0,5) : []).map(t => ({ name: esc(t.name), owner: esc(t.owner), private: !!t.private, commits: num(t.commits) }));
+  return s;
+}
+
+/* ---------- state ---------- */
+const STYLE_KEYS = ["terminal","press","newyear"];
+const ACCENTS = {orange:"#ff5a1f", lime:"#c6f432", sky:"#5ab8ff", violet:"#9b7bff", rose:"#ff7aa8"};
+const S = clean(JSON.parse(document.getElementById("stats").textContent));
+let lang = /*LANG*/"en", acc = /*ACC*/"orange", idx = Math.max(0, STYLE_KEYS.indexOf(/*STYLE*/"terminal"));
+if(!ACCENTS[acc]) acc = "orange";
+const AV = S.avatar || initials(S.name);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e4 ? Math.round(n/1e3)+"K" : n.toLocaleString("en");
+const hr = h => `${String(h).padStart(2,"0")}:00`;
+const rn = r => r.private || !r.name ? "▒▒▒▒▒▒▒▒" : r.name;
+const pad = (s,n) => (s+"").padEnd(n," ").slice(0,n);
+const lname = l => l.name === "Other" && lang === "tr" ? "Diğer" : l.name;
+
+const UI = {
+ en: { tabs:["TERMINAL","PRESS","NEW YEAR"], share:"Share ↗", save:"Download PNG", saved:"saved ✓", copied:"image copied ✓", useDl:"use download",
+   foot:`Made on your machine with <a href="https://github.com/emirkanacar/gh-recap">gh recap</a> · not affiliated with GitHub, Inc.` },
+ tr: { tabs:["TERMİNAL","GAZETE","YILBAŞI"], share:"Paylaş ↗", save:"PNG indir", saved:"kaydedildi ✓", copied:"görsel kopyalandı ✓", useDl:"indir'i kullan",
+   foot:`Bilgisayarında <a href="https://github.com/emirkanacar/gh-recap">gh recap</a> ile oluşturuldu · GitHub, Inc. ile bağlantılı değildir` },
+};
+
+// card copy depends on the stats, so it is built per render
+function cardText(S){
+  const L2 = S.langs.filter(l => l.name !== "Other");
+  const share = S.private_pct >= 60 ? 2 : S.private_pct >= 25 ? 1 : 0;
+  const running = S.cur_streak > 0 && S.cur_streak === S.best_streak;
+  const OWL = S.night_pct >= 30 ? 0 : S.peak_hour < 12 ? 1 : 2;
+  const mE = ["January","February","March","April","May","June","July","August","September","October","November","December"][S.best_month];
+  const mT = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"][S.best_month];
+  const wE = ["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"][S.best_weekday];
+  const wT = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"][S.best_weekday];
+  const langsE = L2.length ? ` ${L2[0].name} led at ${L2[0].pct}%${L2[1] ? `, trailed by ${L2.slice(1,3).map(l=>l.name).join(" and ")}` : ""}.` : "";
+  const langsT = L2.length ? ` ${L2[0].name} %${L2[0].pct} ile başı çekti${L2[1] ? `; onu ${L2.slice(1,3).map(l=>l.name).join(" ve ")} izledi` : ""}.` : "";
+  return {
+   en: { asof: d => `${S.year} · as of ${d}`, shareText:`${S.year}: ${S.total} contributions, ${S.best_streak}-day streak.`,
+    wdShort:["sun","mon","tue","wed","thu","fri","sat"][S.best_weekday], owl:["night owl","early bird","day shift"][OWL],
+    t:{ contrib:"contributions", priv:"private", jan:"jan..dec", commits:"commits", repos:"repos", streak:"streak", bestDay:"best day", diff:"diff", peak:"peak hour", langs:"languages", weeks:"last 26 weeks" },
+    p:{ mast:"The Commit Times", edition:"Year-end edition",
+     head: n => `Local developer ships <em>${n}</em> contributions — ${["mostly out in the open","a good share behind closed doors","almost all behind closed doors"][share]}`,
+     dek: `${share === 2 ? "Public profile showed barely a trace. " : ""}Records reveal ${S.private_repos ? `${S.private_repos} private ${S.private_repos === 1 ? "repository" : "repositories"}` : `${S.repos} repositories`} and a ${S.best_streak}-day streak${running ? " still running" : ""}.`,
+     cap: `@${S.login}, pictured, declined to comment on the ${hr(S.peak_hour)} commits.`,
+     body: `Sources confirm ${S.commits} commits this year${S.private_pct ? `, with ${S.private_pct}% of activity in private code` : ""}.${langsE} ${mE} was the busiest month; ${wE} proved most productive.`,
+     box:"MARKETS · TOP REPOS", lines:"lines", days:"active days", repos:"repos" },
+    ny:{ top:`${S.year} → ${S.year+1}`, hello:"Happy <em>New Year</em>", recap:`${S.year} in review`,
+     g:["contributions","commits","best streak","top language"], days:"days",
+     ft:"✦ season's commits ✦" } },
+   tr: { asof: d => `${S.year} · ${d} itibarıyla`, shareText:`${S.year}: ${S.total} katkı, ${S.best_streak} günlük seri.`,
+    wdShort:["paz","pzt","sal","çar","per","cum","cmt"][S.best_weekday], owl:["gece kuşu","sabahçı","gündüzcü"][OWL],
+    t:{ contrib:"katkı", priv:"private", jan:"oca..ara", commits:"commit", repos:"repo", streak:"seri", bestDay:"en iyi gün", diff:"fark", peak:"yoğun saat", langs:"diller", weeks:"son 26 hafta" },
+    p:{ mast:"Commit Postası", edition:"Yıl sonu baskısı",
+     head: n => `Yerli geliştirici <em>${n}</em> katkıya imza attı — ${["çoğu herkesin gözü önünde","önemli kısmı kapalı kapılar ardında","neredeyse hepsi kapalı kapılar ardında"][share]}`,
+     dek: `${share === 2 ? "Herkese açık profilde neredeyse iz yoktu. " : ""}Kayıtlar ${S.private_repos ? `${S.private_repos} private repoyu` : `${S.repos} repoyu`} ve ${running ? "hâlâ süren " : ""}${S.best_streak} günlük seriyi ortaya koyuyor.`,
+     cap: `Fotoğraftaki @${S.login}, saat ${hr(S.peak_hour)} commit'leri hakkında yorum yapmaktan kaçındı.`,
+     body: `Kaynaklar bu yıl ${S.commits} commit atıldığını${S.private_pct ? `, etkinliğin %${S.private_pct}'sinin private kodda geçtiğini` : ""} doğruluyor.${langsT} En yoğun ay ${mT} oldu; en verimli gün ${wT}.`,
+     box:"BORSA · EN ÇOK İŞLEM GÖREN REPOLAR", lines:"satır", days:"aktif gün", repos:"repo" },
+    ny:{ top:`${S.year} → ${S.year+1}`, hello:"Mutlu <em>yıllar</em>", recap:`${S.year} özeti`,
+     g:["katkı","commit","en uzun seri","favori dil"], days:"gün",
+     ft:"✦ yeni yılda bol commit ✦" } },
+  };
+}
+
+const STYLES = [
+ { k:"terminal", render(L){ const t = L.t;
+   const mxm = Math.max(1, ...S.months);
+   const spark = S.months.map(m=>"▁▂▃▄▅▆▇█"[Math.round(7*m/mxm)]).join("");
+   const bar = p => "█".repeat(Math.round(p/4)).padEnd(25,"░");
+   const wk = S.cal.slice(-26), mx = Math.max(1, ...S.cal.flat());
+   const heat = [0,1,2,3,4,5,6].map(d=>wk.map(w=>w[d]==null?" ":"·░▒▓█"[w[d]===0?0:1+Math.min(3,Math.floor(3.99*Math.sqrt(w[d]/mx)))]).join("")).join("\n");
+   return `<div class="card term"><div class="tb"><i></i><i></i><i></i><span>~/${S.login} — zsh</span></div><div class="bd">
+    <div><span class="pr">❯</span> gh recap --year ${S.year}${S.pub ? "" : ` <span class="dim">--private</span>`}</div>
+    <div class="who"><img src="${AV}" alt=""><div><div class="hl">${S.name}</div><div class="dim">@${S.login}</div></div></div>
+    <div class="dim">${t.contrib}</div>
+    <div class="big">${S.total}${S.private_pct ? `<span style="font-size:14px;color:var(--acc);letter-spacing:0"> ▲ ${S.private_pct}% ${t.priv}</span>` : ""}</div>
+    <pre class="dim" style="margin:6px 0 0">${spark}  ← ${t.jan}</pre>
+    <pre style="margin-top:10px">${pad(t.commits,13)}<span class="hl">${S.commits}</span>
+${pad(t.repos,13)}<span class="hl">${S.repos}</span>${S.pub ? "" : ` <span class="dim">(${S.private_repos} ${t.priv})</span>`}
+${pad(t.streak,13)}<span class="hl">${S.best_streak}d</span> <span class="dim">${t.bestDay} ${L.wdShort}</span>
+${pad(t.diff,13)}<span class="hl">+${fmt(S.adds)} −${fmt(S.dels)}</span>
+${pad(t.peak,13)}<span class="hl">${hr(S.peak_hour)}</span> <span class="dim">${L.owl}</span></pre>
+    ${S.langs.length ? `<div class="dim" style="margin-top:10px">${t.langs}</div>
+    <pre>${S.langs.map(l=>`${pad(lname(l),11)}<span style="color:var(--acc)">${bar(l.pct)}</span> ${String(l.pct).padStart(2)}%`).join("\n")}</pre>` : ""}
+    <div class="dim" style="margin-top:10px">${t.weeks}</div>
+    <pre style="color:var(--acc);line-height:1.15;letter-spacing:2px">${heat}</pre>
+    <div style="margin-top:10px"><span class="pr">❯</span> <span class="cur"></span></div>
+   </div></div>`; }},
+
+ { k:"press", render(L){ const p = L.p;
+   const d = new Date(S.asof+"T12:00:00").toLocaleDateString(lang,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+   return `<div class="card gz">
+    <div class="mast"><h2>${p.mast}</h2></div>
+    <div class="meta"><span>${d}</span><span>${p.edition}</span></div>
+    <div class="head">${p.head(S.total)}</div>
+    <div class="dek">${p.dek}</div>
+    <div class="cols">
+     <div class="ph"><img src="${AV}" alt=""><small>${p.cap}</small></div>
+     <p>${p.body}</p>
+    </div>
+    ${S.top_repos.length ? `<div class="box"><h4>${p.box}</h4>
+     ${S.top_repos.slice(0,3).map(r=>`<div class="row"><span>${r.private?"🔒 ":""}${rn(r)}</span><b>▲ ${r.commits}</b></div>`).join("")}
+    </div>` : ""}
+    <div class="meta" style="border:0;border-top:1px solid #1a1916;margin-top:12px"><span>+${fmt(S.adds)} ${p.lines}</span><span>${S.active_days} ${p.days}</span><span>${S.repos} ${p.repos}</span></div>
+   </div>`; }},
+
+ { k:"newyear", render(L){ const n = L.ny;
+   // a classic tree: three tiers, a star, garlands and baubles
+   const tier = (y, w, h) => `M110 ${y} C${110-w*.25} ${y+h*.45} ${110-w*.42} ${y+h*.8} ${110-w/2} ${y+h} Q110 ${y+h+12} ${110+w/2} ${y+h} C${110+w*.42} ${y+h*.8} ${110+w*.25} ${y+h*.45} 110 ${y}Z`;
+   const balls = [[96,74,"#e8443a"],[124,88,"#ffd36b"],[104,112,"var(--acc)"],[82,140,"#ffd36b"],[134,132,"#e8443a"],[112,156,"#5ab8ff"],
+     [66,196,"var(--acc)"],[96,188,"#e8443a"],[128,200,"#ffd36b"],[156,184,"var(--acc)"],[88,218,"#5ab8ff"],[146,220,"#e8443a"]];
+   const svgTree = `<svg class="tree" viewBox="0 0 220 262" xmlns="http://www.w3.org/2000/svg">
+     <defs><linearGradient id="nyg" x1="0" x2="1"><stop offset="0" stop-color="#2b8a55"/><stop offset=".55" stop-color="#1f6e43"/><stop offset="1" stop-color="#16553a"/></linearGradient></defs>
+     <ellipse cx="110" cy="252" rx="92" ry="9" fill="#f3eee2" opacity=".14"/>
+     <rect x="98" y="228" width="24" height="24" rx="2" fill="#6b4a2f"/>
+     <path d="${tier(118,190,110)}" fill="url(#nyg)"/>
+     <path d="${tier(70,146,88)}" fill="url(#nyg)"/>
+     <path d="${tier(30,98,64)}" fill="url(#nyg)"/>
+     <path d="M74 92 Q112 116 150 96 M54 156 Q114 186 168 160 M36 214 Q112 246 186 216" fill="none" stroke="#ffd36b" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round" opacity=".9"/>
+     ${balls.map(([x,y,c]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/><circle cx="${x-2}" cy="${y-2}" r="1.8" fill="#fff" opacity=".55"/>`).join("")}
+     <path d="M110 6 l6.2 12.6 13.9 2-10 9.8 2.4 13.8L110 37.7l-12.4 6.5 2.4-13.8-10-9.8 13.9-2z" fill="#ffd36b" style="filter:drop-shadow(0 0 6px #ffd36b)"/>
+   </svg>`;
+   // snow: fixed positions so the PNG matches the screen
+   const snow = [...Array(46)].map((_, i) => { const x = (i * 73.13) % 100, y = (i * 37.7 + (i % 7) * 11) % 100, z = 3 + (i * 13) % 6;
+     return `<span class="fl" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;font-size:${z}px;opacity:${(.25 + (i % 5) * .12).toFixed(2)}">${i % 9 === 0 ? "❄" : "●"}</span>`; }).join("");
+   const top = S.langs.find(l => l.name !== "Other");
+   const gift = (v, t) => `<div class="gift"><b>${v}</b><span>${t}</span></div>`;
+   return `<div class="card ny">${snow}
+    <div class="top">${n.top}</div>
+    <h2>${n.hello}</h2>
+    <div class="who"><img src="${AV}" alt="">@${S.login} · ${n.recap}</div>
+    ${svgTree}
+    <div class="gifts">${gift(fmt(S.total), n.g[0])}${gift(fmt(S.commits), n.g[1])}${gift(`${S.best_streak} ${n.days}`, n.g[2])}${gift(top ? top.name : "—", n.g[3])}</div>
+    <div class="ft">${n.ft}</div>
+   </div>`; }},
+];
+
+function initials(name){
+  const ch = (name.replace(/&\w+;/g,"").trim()[0] || "?").toUpperCase();
+  return "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3a3a3a"/><text x="50" y="66" font-family="Helvetica,Arial" font-size="52" font-weight="700" fill="#ddd" text-anchor="middle">${ch.replace(/[<&]/g,"")}</text></svg>`);
+}
+
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+
+function render(){
+  const U = UI[lang], L = cardText(S)[lang];
+  document.documentElement.lang = lang;
+  document.title = `gh recap · ${S.year} · @${S.login}`;
+  $("foot").innerHTML = U.foot;
+  document.documentElement.style.setProperty("--acc", ACCENTS[acc]);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("tabs").innerHTML = STYLES.map((s,i)=>`<button class="${i===idx?"on":""}"><i>0${i+1}</i>${U.tabs[i]}</button>`).join("");
+  $("share").textContent = U.share; $("save").textContent = U.save;
+  $("asof").textContent = L.asof(new Date(S.asof+"T12:00:00").toLocaleDateString(lang,{month:"short",day:"numeric"}).toLowerCase());
+  stage.innerHTML = STYLES[idx].render(L);
+}
+
+/* ---------- events ---------- */
+$("lang").addEventListener("click",e=>{ const l=e.target.dataset.l; if(!l) return; lang=l; render(); });
+$("tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; idx=[...b.parentNode.children].indexOf(b); render(); });
+$("sw").innerHTML = Object.entries(ACCENTS).map(([k,v])=>`<button data-k="${k}" style="background:${v}" aria-label="${k}"></button>`).join("");
+$("sw").addEventListener("click",e=>{ const k=e.target.dataset.k; if(!k) return; acc=k;
+  document.querySelectorAll(".sw button").forEach(b=>b.classList.toggle("on",b.dataset.k===k)); render(); });
+document.querySelector(`.sw button[data-k="${acc}"]`).classList.add("on");
+let x0=null; stage.addEventListener("pointerdown",e=>x0=e.clientX);
+stage.addEventListener("pointerup",e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null;
+  if(Math.abs(dx)>50){ idx=(idx+(dx<0?1:-1)+STYLES.length)%STYLES.length; render(); } });
+
+const toast = m => { const el=$("toast"); el.textContent=m; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2200); };
+const snap = () => htmlToImage.toBlob(stage.querySelector(".card"),{pixelRatio:3});
+$("save").onclick = async()=>{ const b=await snap(); const a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download=`recap-${S.year}-${STYLES[idx].k}-${lang}.png`; a.click(); toast(UI[lang].saved); };
+$("share").onclick = async()=>{ const b=await snap(); const f=new File([b],`recap-${S.year}.png`,{type:"image/png"});
+  const text = cardText(S)[lang].shareText;
+  if(navigator.canShare?.({files:[f]})) { try{ await navigator.share({files:[f],text}); }catch{} }
+  else { try{ await navigator.clipboard.write([new ClipboardItem({"image/png":b})]); toast(UI[lang].copied); }catch{ toast(UI[lang].useDl); } } };
+render();
+</script>
+</body>
+</html>
